@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Setting {
+  settingId Int    @id @default(autoincrement()) @map("setting_id")
+  group     String @map("group")
+  key       String @map("key")
+  value     String
+
+  @@unique([group, key])
+  @@map("setting")
+}
+
+model siteusers {
+  su_id         Int      @id @default(autoincrement())
+  username      String   @default("") @db.VarChar(96)
+  password      String   @default("") @db.VarChar(32)
+  fullname      String   @default("") @db.VarChar(60)
+  firstname     String   @db.VarChar(32)
+  lastname      String   @db.VarChar(32)
+  email         String   @db.VarChar(240)
+  user_type     Int
+  telephone     String   @default("") @db.VarChar(42)
+  country_id    Int      @default(0)
+  newsletter    Int      @default(0)
+  ip            String   @default("") @db.VarChar(15)
+  date_added    DateTime @default(now()) @db.DateTime(0)
+  status        Int      @default(0)
+  approved      Int      @default(0)
+  howDidYouHear String   @db.VarChar(32)
+  mobileNumber  String   @db.VarChar(32)
+  city          String   @db.VarChar(32)
+  pos_open      Boolean
+  logged_in     Boolean
+  update_pass   Int
+  user_right    String   @db.VarChar(50)
+}
